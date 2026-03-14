@@ -1,13 +1,15 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
 using System.ComponentModel;
+using System.Reflection.Metadata.Ecma335;
 
 Pack pack = new Pack(8, 15, 10);
 
 while (true)
 {
-
+    Console.WriteLine(pack);
     Console.WriteLine($"Your pack is currently at {pack.CurrentItemCount} items of {pack.ItemLimit} max, weight {pack.CurrentWeight} of a limit of{pack.MaxWeight}, and a volume of {pack.CurrentVolume} of a limit of {pack.MaxVolume}.");
+  
     Console.WriteLine("Please enter the number of the first item you'd like to add to your pack.");
     Console.WriteLine("1 = Arrow");
     Console.WriteLine("2 - Bow");
@@ -37,91 +39,39 @@ while (true)
 
 public class Sword : InventoryItem
 {
-    public Sword(float weight, float volume) : base(weight, volume)
-    {
+ 
 
-        weight = 5;
-        volume = 3;
-        Name = "sword";
-
-    }
-
-    public Sword():base (5, 3)
-    {
-        Name = "sword";
-
-    }
+    public Sword():base (5, 3) { }
+    public override string ToString() => "Sword";
 }
 public class Food : InventoryItem
 {
-    public Food(float weight, float volume) : base(weight, volume)
-    {
+    public Food() : base(1, 0.5f) { }
+  
+    public override string ToString() => "Food";
 
-        weight = 1;
-        volume = 0.5f;
-        Name = "food";
-
-    }
-
-    public Food(): base (1, 0.5f)
-    {
-        Name = "food";
-
-    }
 }
 
 public class Water : InventoryItem
 {
-    public Water(float weight, float volume) : base(weight, volume)
-    {
+    public Water() : base(2, 3) { }
 
-        weight = 2;
-        volume = 3;
-        Name = "water";
-
-    }
-
-    public Water(): base (2, 3)
-    {
-        Name = "water";
-
-    }
+    public override string ToString() => "Water";
 }
 
 public class Rope : InventoryItem
 {
-    public Rope(float weight, float volume) : base(weight, volume)
-    {
+  
 
-        weight = 1;
-        volume = 1.5f;
-        Name = "rope";
-
-    }
-
-    public Rope(): base (1, 1.5f)
-    {
-        Name = "rope";
-
-    }
+    public Rope(): base (1, 1.5f) { }
+    public override string ToString() => "Rope";
+   
 }
 public class Bow : InventoryItem
 {
-
-    public Bow(float weight, float volume) : base(weight, volume)
-    {
-
-        weight = 1;
-        volume = 4;
-        Name = "bow";
-
-    }
-
-    public Bow(): base (1, 4)
-    {
-        Name = "bow";
-
-    }
+    public Bow(): base (1, 4) { }
+    public override string ToString() => "Bow";
+    
 }
 
 public class Arrow: InventoryItem
@@ -148,7 +98,7 @@ public class Pack
 
     public int ItemLimit { get; }
     public float MaxWeight { get; }
-    public float MaxVolume { get;}
+    public float MaxVolume { get; }
 
     public int CurrentItemCount { get; private set; }
     public float CurrentWeight { get; private set; }
@@ -156,12 +106,12 @@ public class Pack
 
 
 
-   
+
     public Pack(int itemLimit, float maxWeight, float maxVolume)
-       
+
     {
-        ItemLimit = itemLimit;  
-        MaxWeight = maxWeight;  
+        ItemLimit = itemLimit;
+        MaxWeight = maxWeight;
         MaxVolume = maxVolume;
         items = new InventoryItem[ItemLimit];
     }
@@ -186,9 +136,28 @@ public class Pack
         CurrentVolume += item.Volume;
         CurrentWeight += item.Weight;
         return true;
-        
+
     }
+
+    public override string ToString()
+    {
+        string contents = "Pack contains ";
+
+        if (CurrentItemCount == 0) contents += "nothing";
+
+    
+        for (int itemNumber = 0; itemNumber < CurrentItemCount; itemNumber++)
+        {
+            contents += items[itemNumber].ToString() + ", ";
+            
+        }
+        return contents;
+    }
+
 }
+        
+
+
 
 
 public class InventoryItem
